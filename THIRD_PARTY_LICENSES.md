@@ -16,6 +16,7 @@ While the proprietary **Geardis knob** application firmware is governed by [`LIC
 | **LittleFS** | BSD-3-Clause License | https://github.com/littlefs-project/littlefs |
 | **ESP8266 Arduino Core** | GNU Lesser General Public License v2.1 (**LGPL-2.1**) | https://github.com/esp8266/Arduino |
 | **lwIP** | Modified BSD License | https://savannah.nongnu.org/projects/lwip/ |
+| **AnimatedGIF** *(v0.0.1 – v0.0.3 only)* | Apache License 2.0 | https://github.com/bitbank2/AnimatedGIF |
 
 ---
 
@@ -137,4 +138,25 @@ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
 CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING
 IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY
 OF SUCH DAMAGE.
+```
+
+---
+
+## 6. AnimatedGIF (Apache License 2.0 — v0.0.1 to v0.0.3 Only)
+
+Copyright (c) Larry Bank (BitBank Software, Inc.) — https://github.com/bitbank2/AnimatedGIF  
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+```text
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
 ```
