@@ -11,6 +11,7 @@ The **Geardis knob** is an electronic round-display shift knob that detects leve
 ## Contents of This Repository
 
 - **`README.md`** — Quick start guide, recovery basics, and license overview.
+- **`LAYOUT_GUIDE.md`** — Complete guide and copy-paste templates for authoring custom layouts on a computer.
 - **`CHANGELOG.md`** — User-facing release history and compatibility notes.
 - **`LICENSE.md`** — Full **Geardis Proprietary End-User Firmware License (All Rights Reserved)**.
 - **`THIRD_PARTY_LICENSES.md`** — Required open-source third-party notices for BETA builds.
@@ -30,7 +31,7 @@ The **Geardis knob** is an electronic round-display shift knob that detects leve
    - You can store multiple calibration profiles and export or import them directly through the web panel.
 4. **Customize Your Display (`Setup` tab):**
    - **Startup:** Select or design your startup screen, choose a transition effect, and adjust timing. Transition settings save automatically.
-   - **Gearshift Layout:** Choose a factory default layout or build your own custom layout using the built-in editor (text, shapes, colors, images, animations, masks, and gear display).
+   - **Gearshift Layout:** Choose a factory default layout or build your own custom layout using the built-in editor (text, shapes, colors, images, animations, masks, and gear display). Want to create or edit layouts directly on your computer? See **[`LAYOUT_GUIDE.md`](LAYOUT_GUIDE.md)**.
    - **Display Settings:** Adjust display brightness and screen centering alignment.
 5. **Backups & Updates (`Backup` & `Firmware Update` tabs):**
    - Use the **Backup** tab to export or restore full configuration backups (`.zip`), or manage individual saved configuration folders.
