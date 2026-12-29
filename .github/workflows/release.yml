@@ -1,0 +1,84 @@
+name: Publish Firmware Release
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'releases/**/*.bin'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Publish GitHub Release for added or updated binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          # Detect .bin files added or modified in this push (fallback to all on initial commit)
+          if [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE_SHA" 2>/dev/null; then
+            mapfile -t BINS < <(git diff --name-only --diff-filter=AM "$BEFORE_SHA" "$AFTER_SHA" -- 'releases/*.bin' 'releases/**/*.bin')
+          else
+            mapfile -t BINS < <(find releases -type f -name '*.bin' | sort)
+          fi
+
+          if [ "${#BINS[@]}" -eq 0 ]; then
+            echo "No new or updated .bin files found."
+            exit 0
+          fi
+
+          for BIN in "${BINS[@]}"; do
+            [ -f "$BIN" ] || continue
+            BASE="$(basename "$BIN")"
+            VER="$(echo "$BASE" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+            if [ -z "$VER" ]; then
+              echo "Skipping $BASE (no semantic version X.Y.Z in filename)."
+              continue
+            fi
+
+            TAG="v${VER}"
+            MAJOR="${VER%%.*}"
+            IS_PRE="false"
+            TITLE="Geardis knob ${TAG}"
+            if [ "$MAJOR" = "0" ]; then
+              IS_PRE="true"
+              TITLE="Geardis knob ${TAG} (BETA)"
+            fi
+
+            # Extract matching version section from CHANGELOG.md if present
+            NOTES_FILE="/tmp/notes_${VER}.md"
+            if [ -f CHANGELOG.md ]; then
+              awk -v v="$VER" '
+                $0 ~ "^### \\[" v "\\]" { found=1; next }
+                found && ($0 ~ "^### \\[" || $0 ~ "^---$") { exit }
+                found { print }
+              ' CHANGELOG.md > "$NOTES_FILE"
+            fi
+            if [ ! -s "$NOTES_FILE" ]; then
+              echo "Official firmware release ${TAG}. See [CHANGELOG.md](CHANGELOG.md) for details." > "$NOTES_FILE"
+            fi
+
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              echo "Updating existing release ${TAG} with ${BASE}..."
+              gh release upload "$TAG" "$BIN" --clobber
+              gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES_FILE"
+            else
+              echo "Creating release ${TAG} (prerelease=${IS_PRE}) with ${BASE}..."
+              if [ "$IS_PRE" = "true" ]; then
+                gh release create "$TAG" "$BIN" --title "$TITLE" --notes-file "$NOTES_FILE" --prerelease
+              else
+                gh release create "$TAG" "$BIN" --title "$TITLE" --notes-file "$NOTES_FILE"
+              fi
+            fi
+          done
