@@ -1,6 +1,6 @@
 # Geardis knob — Custom Layout Authoring Guide
 
-**Applies to Latest Build:** `v0.0.7 (BETA)`  
+**Applies to Latest Build:** `v0.0.8 (BETA)`  
 **Product:** Geardis knob | **Official Repository:** https://github.com/marwan2041/Geardis
 
 You can create and edit **Startup** and **Gearshift Layouts** directly on your computer using any plain-text editor (Notepad, VS Code, etc.) and import them into your **Geardis knob** via the **Import** button in the web panel (`Setup` tab).
@@ -47,7 +47,7 @@ L=CIRCLE|#FF0000|#FFFFFF|#FFFF00|0|0|240|220|0|0|0|2|0|SANS|2||Outer Ring
 
 | Aspect | Startup Layout | Gearshift Layout |
 |---|---|---|
-| **`GEARS` layer** | Not used (ignored if present) | Always present (if omitted on import, a default `GEARS` layer is inserted on top) |
+| **`GEARS` layer** | Not used (importing a Gearshift Layout into Startup prompts for automatic conversion, removing `GEARS` and incompatible layers) | Always present (importing a Startup into Gearshift Layout prompts for automatic conversion, adding all-white `GEARS` on top) |
 | **Animated GIF playback** | Plays once during Startup duration | Loops continuously |
 | **Transitions & Duration** | Stored globally in Startup settings (not inside layout `.cfg` files) | N/A |
 
@@ -234,7 +234,7 @@ Racing_Pack.zip
 
 ## 8. Importing Into Your Geardis knob
 
-1. Connect to your **Geardis knob** web panel (`http://shiftknob.local` or `http://192.168.4.1`).
+1. Connect to your **Geardis knob** web panel (`http://geardis.local` or `http://192.168.4.1`).
 2. Open the **Setup** tab and scroll to **Startup** or **Gearshift Layout**.
 3. Click the **Import** tile inside **User Layouts** (for a single `.cfg` or `.zip`), or click **Import Collection** / **Import All** (for `.zip` collections).
 4. Select your `.cfg` or `.zip` file — your new layout appears immediately in the gallery. Click it to preview, and click **Apply** to send it to the knob display.

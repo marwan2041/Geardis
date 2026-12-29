@@ -1,6 +1,6 @@
 # Changelog — Geardis knob
 
-**Latest Firmware Version:** `v0.0.7 (BETA)`  
+**Latest Firmware Version:** `v0.0.8 (BETA)`  
 **Product:** Geardis knob | **Author:** `marwan2041` | **Official Repository:** https://github.com/marwan2041/Geardis
 
 All notable user-facing changes and upgrade/compatibility notices for **Geardis knob** firmware releases are documented below following the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
@@ -8,6 +8,22 @@ All notable user-facing changes and upgrade/compatibility notices for **Geardis 
 ---
 
 ## Beta Releases (`0.0.x`)
+
+### [0.0.8] — BETA
+#### Added
+- **Update through WAN (`Firmware Update` tab):** Wireless online firmware updates directly from official releases when connected to an external Wi-Fi network (automatically disabled when offline):
+  - **Step-by-Step Update (Recommended):** Checks the next compatible release in the repository, updates one version at a time, and verifies stability before continuing to the next release.
+  - **Update to Latest Version (Not Recommended):** Jumps directly to the newest compatible release after a backup & compatibility warning confirmation.
+  - **Automatic Rollback Protection:** If a newly installed update causes repeated restarts, the knob automatically reverts to the previous stable version and prompts you to update manually.
+  - **Auto-update on boot:** Optional setting (disabled by default, with warning confirmation) to automatically check and install newer compatible releases on startup.
+- Direct **GitHub Releases** download link in the manual `Firmware Update (OTA)` section.
+- **Cross-type layout import conversion:** Importing a Gearshift Layout into **Startup** (or a Startup into **Gearshift Layout**) now prompts to automatically convert the layout on `Apply`.
+
+#### Changed
+- **Rebranded to Geardis:** Updated the web panel title, default local Wi-Fi network name (`Geardis-Setup`), and local address (`http://geardis.local`).
+- Added automatic migration from `0.0.7` to `0.0.8`: factory default Wi-Fi name `ShiftKnob-Setup` updates to `Geardis-Setup`, and `http://shiftknob.local` automatically redirects to `http://geardis.local`.
+
+---
 
 ### [0.0.7] — BETA
 #### Added
@@ -102,6 +118,7 @@ All notable user-facing changes and upgrade/compatibility notices for **Geardis 
   - **`0.0.4 → 0.0.5`:** Storage layout changed to expand user space and reorganize user folders into the current tab-based layout (`/shiftknob/<tab>/<card>/`). Export a full `.zip` backup before upgrading from `0.0.4` and restore it afterward. *(Auto-migration retired in `0.0.6`.)*
   - **`0.0.5 → 0.0.6`:** Calibration profiles updated for 5-speed/6-speed support, custom layouts moved into per-layout folders, and user media organized into dedicated `user_images` and `user_gifs` folders. *(Auto-migration retired in `0.0.7`.)*
   - **`0.0.6 → 0.0.7`:** Fully compatible — no storage layout or path changes.
+  - **`0.0.7 → 0.0.8`:** Fully compatible — factory default local Wi-Fi SSID automatically updates from `ShiftKnob-Setup` to `Geardis-Setup`, and `http://shiftknob.local` redirects to `http://geardis.local`. Added `/shiftknob/firmware/wan/` for WAN update preferences.
 - **Best Practice:** Always export a full backup from the **Backup** tab before updating firmware, and prefer flashing the latest official version before initial calibration.
 - **Skipping Multiple Versions:** If updating across multiple older releases that changed storage layout, either step through intermediate releases or flash the latest version cleanly and reconfigure.
 - **BETA vs. Final Releases (`1.0.0+`):** Due to planned hardware and architecture changes, compatibility between BETA versions (`0.x.x`) and final production releases (`1.0.0+`) cannot be ensured. Proceed with firmware updates at your own risk.

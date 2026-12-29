@@ -22,8 +22,8 @@ The **Geardis knob** is an electronic round-display shift knob that detects leve
 ## Quick Start & Basic Usage
 
 1. **Power On & Connect:**
-   - Power the **Geardis knob** and connect to its local setup Wi-Fi network **`ShiftKnob-Setup`**.
-   - Open **`http://shiftknob.local`** (or **`http://192.168.4.1`**) in your browser.
+   - Power the **Geardis knob** and connect to its local setup Wi-Fi network **`Geardis-Setup`**.
+   - Open **`http://geardis.local`** (or **`http://192.168.4.1`**) in your browser. *(Legacy `http://shiftknob.local` redirects automatically to `http://geardis.local`.)*
 2. **Initial Password Setup:**
    - Choose either **Web Access Password** (recommended — protects the web panel) or **Wi-Fi Network Password (WPA2)**.
 3. **Gearbox Calibration (`Calibration Maps` tab):**
@@ -35,7 +35,7 @@ The **Geardis knob** is an electronic round-display shift knob that detects leve
    - **Display Settings:** Adjust display brightness and screen centering alignment.
 5. **Backups & Updates (`Backup` & `Firmware Update` tabs):**
    - Use the **Backup** tab to export or restore full configuration backups (`.zip`), or manage individual saved configuration folders.
-   - Use the **Firmware Update** tab to install official firmware releases wirelessly. Always review [`CHANGELOG.md`](CHANGELOG.md) before upgrading across multiple versions.
+   - Use the **Firmware Update** tab to install official firmware releases wirelessly — either directly over **WAN** (Step-by-Step with automatic rollback protection, Latest, or optional Auto-update on boot when connected to an external Wi-Fi network) or manually via a downloaded `.bin` file from GitHub Releases. Always review [`CHANGELOG.md`](CHANGELOG.md) before upgrading across multiple versions.
 
 ---
 

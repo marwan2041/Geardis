@@ -82,3 +82,25 @@ jobs:
               fi
             fi
           done
+
+      - name: Update releases index
+        run: |
+          set -euo pipefail
+          TMP_IDX="/tmp/releases_index.txt"
+          : > "$TMP_IDX"
+          while IFS= read -r BIN; do
+            [ -f "$BIN" ] || continue
+            BASE="$(basename "$BIN")"
+            VER="$(echo "$BASE" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1 || true)"
+            [ -n "$VER" ] || continue
+            SZ="$(stat -c%s "$BIN")"
+            echo "${VER}|${BASE}|${SZ}" >> "$TMP_IDX"
+          done < <(find releases -maxdepth 1 -type f -name '*.bin' | sort -V)
+          sort -t'|' -k1,1V "$TMP_IDX" > releases/index.txt
+          if ! git diff --quiet -- releases/index.txt; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add releases/index.txt
+            git commit -m "Update firmware releases index [skip ci]"
+            git push
+          fi
